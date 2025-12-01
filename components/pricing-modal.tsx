@@ -25,6 +25,7 @@ export function PricingModal({ isOpen, onClose }: PricingModalProps) {
     postcode: "",
     stateCode: "",
     country: "",
+    language: "English",
   })
 
   if (!isOpen) return null
@@ -49,7 +50,7 @@ export function PricingModal({ isOpen, onClose }: PricingModalProps) {
 
     try {
       // Validate form data
-      if (!formData.fullName || !formData.email || !formData.phone || !formData.addressLine1 || !formData.city || !formData.postcode || !formData.country) {
+      if (!formData.fullName || !formData.email || !formData.phone || !formData.addressLine1 || !formData.city || !formData.postcode || !formData.country || !formData.language) {
         setError("Please fill in all required fields")
         setIsLoading(false)
         return
@@ -96,6 +97,10 @@ export function PricingModal({ isOpen, onClose }: PricingModalProps) {
           {
             name: "country",
             value: formData.country
+          },
+          {
+            name: "language",
+            value: formData.language
           }
         ]
       }
@@ -352,6 +357,21 @@ export function PricingModal({ isOpen, onClose }: PricingModalProps) {
                     onChange={handleFormChange}
                     className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
                   />
+                </div>
+                <div>
+                  <label className="block text-sm font-semibold text-gray-900 dark:text-white mb-1">Book Language *</label>
+                  <select
+                    name="language"
+                    value={formData.language}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, language: e.target.value }))}
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+                  >
+                    <option value="English">English</option>
+                    <option value="Arabic">Arabic</option>
+                    <option value="Mandarin">Mandarin</option>
+                    <option value="Japanese">Japanese</option>
+                    <option value="Swahili">Swahili</option>
+                  </select>
                 </div>
               </div>
 

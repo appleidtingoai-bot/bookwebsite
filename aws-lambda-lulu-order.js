@@ -99,7 +99,7 @@ export const handler = async (event) => {
             pod_package_id: getPodPackageId(orderData.bookFormat)
           },
           quantity: orderData.quantity,
-          title: "Against The Odds - My Journey Through Storms and Triumphs"
+          title: `Against The Odds - My Journey Through Storms and Triumphs (${orderData.bookLanguage || 'English'})`
         }
       ],
       production_delay: 120,

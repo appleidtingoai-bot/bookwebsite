@@ -94,6 +94,7 @@ export default function PaymentCallbackPage() {
               country: pendingOrder.formData.country,
             },
             bookFormat: pendingOrder.selectedFormat,
+            bookLanguage: pendingOrder.formData.language || "English",
             quantity: pendingOrder.quantity,
             totalAmount: pendingOrder.total,
             amountPaidNGN: pendingOrder.amountInNGN,
